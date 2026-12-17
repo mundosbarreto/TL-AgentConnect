@@ -1,0 +1,248 @@
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. Colors match the site's teal palette. */
+#agent-app {
+  --ns-font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #12202b;
+  --ns-primary: #0f766e;
+  --ns-accent: #0d9488;
+  --ns-border: #dde5e8;
+  --ns-panelbg: #f7faf9;
+  --ns-msgbg: #f0f7f5;
+  --ns-muted: #5b6b77;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* Chat polish: rounder message bubbles, softer input bar, teal focus. */
+#agent-app .ns-msg { border-radius: 14px; }
+#agent-app .ns-msg.user { background: var(--ns-primary); }
+#agent-app .ns-inputbar { border-top: none; padding: 12px; background: var(--ns-panelbg); border-radius: 0 0 14px 14px; }
+#agent-app .ns-inputbar input { border-radius: 10px; }
+#agent-app .ns-inputbar button { border-radius: 10px; }
+#agent-app .ns-inputbar input:focus { border-color: var(--ns-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15); outline: none; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+/* --- Chat widget polish: runtime-rendered header, agents list, accordions --- */
+/* The header row sits on the site's navy panel, so its text and controls take light
+   colors. */
+#agent-app .ns-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 178, 197, 0.18);
+}
+#agent-app .ns-title { font-weight: 700; font-size: 0.95rem; color: #dbe7f0; }
+#agent-app .ns-breadcrumb { font-size: 0.78rem; color: #8fa9bd; }
+#agent-app .ns-devtoggle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8fa9bd;
+  border: 1px solid rgba(148, 178, 197, 0.35);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+#agent-app .ns-devtoggle:hover { color: #dbe7f0; border-color: #8fa9bd; }
+#agent-app .ns-llmbadge { font-size: 0.74rem; font-weight: 700; border-radius: 999px; }
+
+/* Agents + settings card stack on the navy panel. */
+#agent-app .ns-agents {
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(4, 24, 38, 0.28);
+  padding: 14px 16px;
+}
+#agent-app .ns-agents h3 { font-size: 0.72rem; letter-spacing: 0.09em; }
+#agent-app .ns-anode { border-radius: 12px; }
+#agent-app .ns-anode:hover { border-color: var(--ns-primary); background: #f0fbf9; }
+#agent-app .ns-anode.active { border-color: var(--ns-primary); }
+
+/* The "5 website actions connected" and "AI model settings" disclosures read as
+   quiet accordions on the navy panel, not white boxes. */
+#agent-app details {
+  border-top: 1px solid rgba(148, 178, 197, 0.18);
+  padding: 8px 0;
+}
+#agent-app details:last-of-type { border-bottom: 1px solid rgba(148, 178, 197, 0.18); }
+#agent-app details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #8fa9bd;
+  padding: 4px 0;
+  border-radius: 6px;
+}
+#agent-app details > summary:hover { color: #dbe7f0; }
+#agent-app details[open] > summary { color: #5eead4; }
+
+/* The chat card: white, rounded, with a subtle lift over the navy panel. */
+#agent-app [data-ns-slot="chat"] > .ns-chat {
+  border-radius: 16px;
+  box-shadow: 0 10px 32px rgba(4, 24, 38, 0.3);
+  overflow: hidden;
+  border: none;
+}
+#agent-app .ns-msgs { padding: 16px; gap: 12px; }
+#agent-app .ns-msg {
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+#agent-app .ns-inputbar { border-top: 1px solid var(--ns-border); }
+
+/* --- Chat form polish: pill input, bubble shapes, scrollbar --- */
+/* Message bubbles: asymmetric corners make the thread read like a modern messenger. */
+#agent-app .ns-msgs { padding: 18px 16px; gap: 12px; }
+#agent-app .ns-msg {
+  max-width: 82%;
+  padding: 11px 15px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  border-radius: 16px;
+}
+#agent-app .ns-msg.bot {
+  border-bottom-left-radius: 5px;
+  border: 1px solid #e4ecea;
+  box-shadow: 0 1px 3px rgba(18, 32, 43, 0.06);
+}
+#agent-app .ns-msg.user {
+  border-bottom-right-radius: 5px;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.28);
+}
+#agent-app .ns-msg.bot.ns-turn-status {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 2px 8px;
+}
+/* Slim, quiet scrollbar on the message column. */
+#agent-app .ns-msgs { scrollbar-width: thin; scrollbar-color: #c3d4d0 transparent; }
+#agent-app .ns-msgs::-webkit-scrollbar { width: 8px; }
+#agent-app .ns-msgs::-webkit-scrollbar-thumb { background: #c3d4d0; border-radius: 8px; }
+#agent-app .ns-msgs::-webkit-scrollbar-track { background: transparent; }
+/* Input bar: input and buttons live inside one rounded field, like modern chat UIs. */
+#agent-app .ns-inputbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--ns-border);
+  border-top: 1px solid var(--ns-border);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(18, 32, 43, 0.08);
+}
+#agent-app .ns-inputbar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  padding: 9px 0;
+  font-size: 0.92rem;
+  background: transparent;
+}
+#agent-app .ns-inputbar input:focus { outline: none; box-shadow: none; }
+#agent-app .ns-inputbar .ns-send {
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+}
+#agent-app .ns-inputbar .ns-send:hover { filter: brightness(1.07); }
+#agent-app .ns-inputbar #ns-newchat {
+  padding: 8px 14px;
+  border: none !important;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ns-muted);
+  background: transparent;
+}
+#agent-app .ns-inputbar #ns-newchat:hover { background: #f0f4f3; }

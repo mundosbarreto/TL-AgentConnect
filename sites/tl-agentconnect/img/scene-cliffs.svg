@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".55" stop-color="#fdba74"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+<linearGradient id="ksea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient>
+<linearGradient id="krock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78716c"/><stop offset="1" stop-color="#44403c"/></linearGradient>
+</defs>
+<rect width="400" height="150" fill="url(#ksky)"/>
+<circle cx="200" cy="96" r="30" fill="#fef3c7"/>
+<rect y="120" width="400" height="140" fill="url(#ksea)"/>
+<path d="M0 60 q30 20 26 60 q-4 40 8 70 q10 30-6 70 H0 Z" fill="url(#krock)"/>
+<path d="M400 40 q-36 30-30 80 q6 50-10 90 q-8 30 6 50 h34 Z" fill="url(#krock)"/>
+<path d="M30 70 q14-8 26 2 l-14 10 Z" fill="#365314"/>
+<path d="M370 60 q-14-8-26 2 l14 10 Z" fill="#365314"/>
+<path d="M0 150 q100-10 200 0 t200 0 v-8 H0 Z" fill="#7dd3fc" opacity=".4"/>
+<path d="M120 220 q60-12 140 0 q40 6 140-4 v44 H0 v-36 q60-4 120-4Z" fill="#075985"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "atauro_tours",
+      "front_man": "tours_assistant",
+      "aliases": [
+        "atauro_tours",
+        "tours_assistant"
+      ],
+      "url": "atauro_tours"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

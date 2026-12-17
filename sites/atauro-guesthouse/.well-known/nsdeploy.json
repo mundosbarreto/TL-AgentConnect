@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "atauro_guesthouse",
+      "front_man": "guesthouse_assistant",
+      "aliases": [
+        "atauro_guesthouse",
+        "guesthouse_assistant"
+      ],
+      "url": "atauro_guesthouse"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

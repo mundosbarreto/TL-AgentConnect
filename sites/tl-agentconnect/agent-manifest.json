@@ -1,0 +1,87 @@
+{
+  "brand": "TL AgentConnect",
+  "networks": [
+    {
+      "name": "tl_agentconnect",
+      "front_man": "tl_travel_concierge",
+      "hocon": "./tl_agentconnect.network.json",
+      "description": "Plan a fictional demo trip across Timor-Leste's municipalities: ask about destinations and service categories, then have the concierge check partner sites and build an itinerary under a budget.",
+      "tags": [
+        "agentified-website",
+        "tl-agentconnect",
+        "open-network-of-local-services",
+        "demo-data"
+      ],
+      "sample_queries": [
+        "I want to visit Atauro Island for 2 days. Find accommodation and snorkeling activities under $200.",
+        "What is there to see in Baucau or Oecusse, and how many days should I plan?",
+        "Which destinations are good for a first visit, and how many days does each need?",
+        "Add a note about the Saturday public boat to my itinerary.",
+        "Save what we planned as a trip proposal.",
+        "What happens to my details when you ask a partner site?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tl_agentconnect",
+    "front_man": "tl_travel_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tl_agentconnect",
+        "front_man": "tl_travel_concierge",
+        "aliases": [
+          "tl_agentconnect",
+          "tl_travel_concierge"
+        ],
+        "url": "tl_agentconnect"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_destination_guide",
+      "get_itinerary_state",
+      "add_to_itinerary",
+      "remove_from_itinerary",
+      "save_trip_proposal"
+    ]
+  }
+}

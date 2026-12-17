@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tl_agentconnect",
+      "front_man": "tl_travel_concierge",
+      "aliases": [
+        "tl_agentconnect",
+        "tl_travel_concierge"
+      ],
+      "url": "tl_agentconnect"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

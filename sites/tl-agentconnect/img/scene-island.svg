@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".6" stop-color="#bae6fd"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+<linearGradient id="isle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#065f46"/></linearGradient>
+</defs>
+<rect width="400" height="150" fill="url(#sky)"/>
+<circle cx="318" cy="52" r="26" fill="#fde68a"/>
+<rect y="118" width="400" height="142" fill="url(#sea)"/>
+<path d="M0 140 Q60 128 120 138 T240 136 T400 142 V118 H0 Z" fill="#38bdf8" opacity=".5"/>
+<path d="M120 150 q30-46 80-38 q20-30 48-22 q40 10 52 60 Z" fill="url(#isle)"/>
+<path d="M96 156 q20-8 44-4 q30 6 60 2 q40-6 66 4 l6 20 H88 Z" fill="#fbbf24"/>
+<path d="M170 128 q-6-18 4-30 q2 16 6 30" fill="#065f46"/>
+<path d="M182 130 q0-20 12-30 q-2 16-2 32" fill="#047857"/>
+<path d="M40 190 q40-8 80 0 q40 8 80 0 q40-8 80 0 q40 8 80 0 v20 H40 Z" fill="#7dd3fc" opacity=".35"/>
+<path d="M0 220 q50-10 100 0 t100 0 t100 0 t100 0 v40 H0 Z" fill="#0284c7" opacity=".5"/>
+</svg>

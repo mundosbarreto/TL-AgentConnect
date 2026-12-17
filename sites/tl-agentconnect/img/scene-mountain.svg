@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5f8a"/><stop offset="1" stop-color="#28355a"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6212"/><stop offset="1" stop-color="#1a2e05"/></linearGradient>
+</defs>
+<rect width="400" height="160" fill="url(#msky)"/>
+<circle cx="90" cy="50" r="22" fill="#fde68a"/>
+<path d="M-20 160 L110 40 L240 160 Z" fill="url(#m1)"/>
+<path d="M110 40 L150 82 L128 90 L104 74 Z" fill="#e2e8f0"/>
+<path d="M160 160 L290 60 L420 160 Z" fill="url(#m1)" opacity=".85"/>
+<path d="M0 180 q100-40 200-10 q100 30 200-6 V260 H0 Z" fill="url(#m2)"/>
+<path d="M0 210 q120-20 200 0 q80 20 200-10 v60 H0 Z" fill="#14532d"/>
+<ellipse cx="80" cy="200" rx="30" ry="8" fill="#365314" opacity=".7"/>
+<ellipse cx="320" cy="190" rx="40" ry="9" fill="#365314" opacity=".6"/>
+</svg>

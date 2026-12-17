@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TL AgentConnect, Open Network of Local Services: a demo network of independent local service providers across Timor-Leste's municipalities. Ask the concierge to plan a trip across partner sites.">
+    <title>TL AgentConnect · Open Network of Local Services (demo)</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span class="brand-name">TL <span>AgentConnect</span>
+          <small>Open Network of Local Services</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services" class="nav-services">Services</a>
+        <a href="#partners">Partners</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#assistant" class="nav-cta">Ask Our AI Agent</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="welcome">
+        <div class="hero-body">
+          <p class="hero-kicker">Discover Timor-Leste</p>
+          <h1 id="welcome">Your smart travel companion,<br>connected by AI agents</h1>
+          <p class="hero-lead">Independent local services across Timor-Leste — guesthouses, tour
+            guides, transport, restaurants and activities — working together in one
+            conversation. <em>Fictional demo network.</em></p>
+          <div class="hero-actions">
+            <a href="#assistant" class="btn-hero">Start Your Journey</a>
+            <a href="#services" class="btn-ghost">Explore Services</a>
+          </div>
+          <ul class="hero-stats" aria-label="Network at a glance">
+            <li><strong>14</strong><span>municipalities</span></li>
+            <li><strong>6</strong><span>service categories</span></li>
+            <li><strong>3</strong><span>agent sites</span></li>
+            <li><strong>1</strong><span>chat, your consent</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <form id="plan-form" class="tripbar" aria-label="Quick trip planner">
+        <div class="tripbar-field">
+          <label for="plan-destination">Destination</label>
+          <select id="plan-destination"></select>
+        </div>
+        <div class="tripbar-field">
+          <label for="plan-type">Trip type</label>
+          <select id="plan-type">
+            <option>Any type</option>
+            <option>Accommodation</option>
+            <option>Tours and guides</option>
+            <option>Transport</option>
+            <option>Food</option>
+            <option>Activities</option>
+          </select>
+        </div>
+        <div class="tripbar-field">
+          <label for="plan-days">Duration</label>
+          <select id="plan-days">
+            <option>Any duration</option>
+            <option>1 day</option>
+            <option>2 days</option>
+            <option>3 days</option>
+            <option>a week</option>
+          </select>
+        </div>
+        <div class="tripbar-field">
+          <label for="plan-budget">Budget</label>
+          <select id="plan-budget">
+            <option>Any budget</option>
+            <option>$100</option>
+            <option>$200</option>
+            <option>$350</option>
+            <option>$500</option>
+          </select>
+        </div>
+        <button type="submit" class="tripbar-go">Plan my trip</button>
+      </form>
+      <p id="demo-note" class="note demo-strip">Demo site: every destination, price and partner
+        is fictional demo data. Nothing is booked or paid. Partner agents run in your browser on the
+        AI key you provide, and you agree before your chat contacts any other site.</p>
+
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Explore Our Services</h2>
+        <p class="sub">Discover the best of Timor-Leste with trusted local partners — demo cards,
+          one per service category a partner site can join with.</p>
+        <div id="service-filters" class="service-filters" role="tablist" aria-label="Filter services">
+          <button type="button" class="filter-tab active" data-cat="all">All</button>
+          <button type="button" class="filter-tab" data-cat="accommodation">Guesthouses</button>
+          <button type="button" class="filter-tab" data-cat="tours-and-guides">Tours</button>
+          <button type="button" class="filter-tab" data-cat="transport">Transport</button>
+          <button type="button" class="filter-tab" data-cat="food">Restaurants</button>
+          <button type="button" class="filter-tab" data-cat="activities">Activities</button>
+        </div>
+        <div class="service-grid" id="service-grid">
+          <article class="service" id="svc-guesthouse" data-cat="accommodation">
+            <div class="service-photo ph-guesthouse"><span class="card-ic ic-bed" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>Beach Guesthouses</h3>
+              <p>Comfortable stays near the beach, hosted by local families.</p>
+              <p class="service-meta">Category: accommodation</p>
+              <a class="service-link" href="#partners">See the demo partner →</a>
+            </div>
+          </article>
+          <article class="service" id="svc-tours" data-cat="tours-and-guides">
+            <div class="service-photo ph-tours"><span class="card-ic ic-compass" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>Local Tour Guides</h3>
+              <p>Explore reefs, villages and mountains with local experts.</p>
+              <p class="service-meta">Category: tours-and-guides</p>
+              <a class="service-link" href="#partners">See the demo partner →</a>
+            </div>
+          </article>
+          <article class="service" id="svc-transport" data-cat="transport">
+            <div class="service-photo ph-transport"><span class="card-ic ic-bus" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>Transport Services</h3>
+              <p>Boats, buses and 4WD drivers across the mainland and islands.</p>
+              <p class="service-meta">Category: transport · open slot</p>
+              <a class="service-link" href="#partners">Category open to join →</a>
+            </div>
+          </article>
+          <article class="service" id="svc-food" data-cat="food">
+            <div class="service-photo ph-food"><span class="card-ic ic-food" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>Local Restaurants</h3>
+              <p>Authentic Timorese cuisine, coffee and beachside grills.</p>
+              <p class="service-meta">Category: food · open slot</p>
+              <a class="service-link" href="#partners">Category open to join →</a>
+            </div>
+          </article>
+          <article class="service" id="svc-activities" data-cat="activities">
+            <div class="service-photo ph-activities"><span class="card-ic ic-sparkles" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>Activities &amp; Diving</h3>
+              <p>Snorkelling, hiking, dolphin watching and island day trips.</p>
+              <p class="service-meta">Category: activities</p>
+              <a class="service-link" href="#partners">See the demo partner →</a>
+            </div>
+          </article>
+          <article class="service" id="svc-other" data-cat="other">
+            <div class="service-photo ph-island"><span class="card-ic ic-globe" aria-hidden="true"></span></div>
+            <div class="service-body">
+              <h3>More Local Services</h3>
+              <p>Any independent provider can publish an agent and join the network.</p>
+              <p class="service-meta">Category: other · open slot</p>
+              <a class="service-link" href="#about">How partners join →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="destinations" aria-labelledby="destinations-heading">
+        <h2 id="destinations-heading">Destinations</h2>
+        <p class="sub">All fourteen municipalities — pick one to see it on the map, with its
+          sights, stays and food pinned inside.</p>
+        <div class="mapwrap">
+          <div id="map-list" class="map-list" role="listbox" aria-label="Choose a destination"></div>
+          <div class="mapview">
+            <div id="map-tabs" class="map-tabs" role="tablist" aria-label="What to show on the map">
+              <button type="button" class="map-tab active" data-layer="overview" aria-selected="true">Overview</button>
+              <button type="button" class="map-tab" data-layer="sights" aria-selected="false">Things to do</button>
+              <button type="button" class="map-tab" data-layer="stay" aria-selected="false">Where to stay</button>
+              <button type="button" class="map-tab" data-layer="food" aria-selected="false">Food &amp; cafés</button>
+            </div>
+            <iframe id="map-frame" title="Map of the selected destination"
+              src="https://www.google.com/maps?q=-8.5586,125.5736&amp;z=10&amp;hl=en&amp;output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div id="map-info" class="map-info"></div>
+          </div>
+        </div>
+        <div id="destination-list" class="destination-list"></div>
+        <noscript><p>Please turn on JavaScript to see the destination guide.</p></noscript>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-head">
+          <span class="assistant-avatar">L</span>
+          <div class="assistant-id">
+            <h2 id="assistant-heading">Lafaek</h2>
+            <p class="assistant-sub">your Timor-Leste travel assistant · asks your consent first</p>
+          </div>
+          <div class="assistant-meta">
+            <span class="assistant-status-pill"><span class="dot" aria-hidden="true"></span>Online</span>
+            <span class="assistant-live">Demo</span>
+          </div>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div class="suggestions" aria-label="Try asking">
+          <span class="suggestions-label">Try:</span>
+          <button type="button" class="suggestion" data-prompt="Plan 2 days on Atauro with a guesthouse and snorkeling under $200.">2 days on Atauro, under $200</button>
+          <button type="button" class="suggestion" data-prompt="What can I see and do in Baucau?">Explore Baucau</button>
+          <button type="button" class="suggestion" data-prompt="Where should I stay in Dili and what should I eat?">Stay and eat in Dili</button>
+        </div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you
+          choose in the settings above. You confirm anything that cannot be undone before it happens.</p>
+      </section>
+
+      <section id="itinerary" class="panel" aria-labelledby="itinerary-heading">
+        <h2 id="itinerary-heading">Your Trip Plan</h2>
+        <p class="sub">Everything the assistant suggests — and anything you add yourself — lands here.</p>
+        <ul id="itinerary-list" class="itinerary" tabindex="-1"></ul>
+        <p id="itinerary-total"></p>
+        <div id="saved-proposal"></div>
+        <form id="itinerary-form" novalidate>
+          <fieldset>
+            <legend>Add an item yourself</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="item-title">Title</label>
+                <input id="item-title" maxlength="80" placeholder="2 nights at Beloi Beach Guesthouse" required>
+              </div>
+              <div class="field">
+                <label for="item-cost">Estimated cost (US$)</label>
+                <input id="item-cost" inputmode="decimal" placeholder="132.00">
+              </div>
+            </div>
+            <label for="item-detail">Detail (optional)</label>
+            <input id="item-detail" maxlength="300" placeholder="Garden Room, 2 guests, Sat–Mon">
+            <button type="submit">Add to trip plan</button>
+          </fieldset>
+        </form>
+        <button id="save-proposal" type="button">Save as trip proposal</button>
+        <p class="note">Saving makes a record in this page only. It is not a booking: partner
+          sites take their own reservations.</p>
+      </section>
+
+      <section id="partners" aria-labelledby="partners-heading">
+        <h2 id="partners-heading">Our Partner Agents</h2>
+        <p class="sub">Independent local websites, working together for you through the Open Agentic Web.</p>
+        <div class="partners-wrap">
+          <div class="netpanel" aria-hidden="true">
+            <p class="netpanel-head">Agent Network <span class="netpanel-live">Online</span></p>
+            <ul class="netpanel-list">
+              <li><span class="net-dot on"></span>TL AgentConnect concierge <span class="net-tag">front agent</span></li>
+              <li><span class="net-dot on"></span>Beloi Beach Guesthouse agent <span class="net-tag">accommodation</span></li>
+              <li><span class="net-dot on"></span>Atauro Reef Tours agent <span class="net-tag">tours</span></li>
+              <li><span class="net-dot off"></span>Transport partner <span class="net-tag">open slot</span></li>
+              <li><span class="net-dot off"></span>Restaurant partner <span class="net-tag">open slot</span></li>
+            </ul>
+          </div>
+        </div>
+        <p id="partners-note">Each partner is an independent website with its own agent network,
+          listed with its municipality and the service categories it offers. The concierge asks
+          them after you agree on a consent card. You can also open and use them directly.</p>
+        <div id="partner-list" class="partner-list"></div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <div class="about-photo" role="img" aria-label="Jaco island beach, Timor-Leste"></div>
+        <div class="about-body">
+          <p class="eyebrow-dark">About TL AgentConnect</p>
+          <h2 id="about-heading">Connecting Timor-Leste's Local Services</h2>
+          <p>TL AgentConnect is a demonstration platform for the Cognizant Open Agentic Web
+            Challenge. It connects independent local service providers — guesthouses, tour
+            operators, transport and more — using websites that run AI agents right in the
+            visitor's browser, across independent origins, with consent at every step.</p>
+          <p id="how-note" class="note">How it works: each partner publishes an
+            <code>agent-manifest.json</code> and a resolved agent network. Your browser loads those
+            files, shows a consent card, and runs the partner's agents locally. Partner sites
+            share reads and booking inquiries through their own bridge windows, where you type
+            your details — they never go through the chat.</p>
+          <ul class="about-points">
+            <li>Support local business</li>
+            <li>Promote Timor-Leste tourism</li>
+            <li>Open agent network — anyone can join</li>
+            <li>Build a connected community</li>
+          </ul>
+          <a href="#partners" class="btn-hero btn-dark">See our partners</a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-heading">
+        <div class="contact-info">
+          <h3>Contact Us</h3>
+          <p id="contact-line">TL AgentConnect · a Cognizant Open Agentic Web Challenge demo ·
+            <a href="mailto:hello@tl-agentconnect.example.com">hello@tl-agentconnect.example.com</a></p>
+          <p class="contact-line-plain">Dili, Timor-Leste · demo address</p>
+          <p class="contact-line-plain">Weekdays 9:00–17:00 (TLT)</p>
+        </div>
+        <form class="contact-form" action="mailto:hello@tl-agentconnect.example.com" method="get" aria-label="Send a message">
+          <h3>Send a Message</h3>
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" maxlength="60">
+          <label for="contact-mail">Your email</label>
+          <input id="contact-mail" name="email" type="email" maxlength="80">
+          <label for="contact-msg">Your message</label>
+          <textarea id="contact-msg" name="body" rows="4" maxlength="500"></textarea>
+          <button type="submit">Send message</button>
+          <p class="note">Opens your email app — this demo has no message backend.</p>
+        </form>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <div class="inner">
+        <div class="foot-col">
+          <p class="foot-brand">TL <span>AgentConnect</span></p>
+          <p class="foot-tag">Open Network of Local Services — independent local providers
+            across Timor-Leste, reached through one consent-first chat.</p>
+        </div>
+        <div class="foot-col">
+          <p class="foot-head">Explore</p>
+          <p class="foot-links"><a href="#services">Services</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#itinerary">Trip plan</a>
+            <a href="#assistant">AI assistant</a></p>
+        </div>
+        <div class="foot-col">
+          <p class="foot-head">About</p>
+          <p class="foot-links"><a href="#about">About us</a>
+            <a href="#contact">Contact</a>
+            <a href="#partners">Partner agents</a></p>
+          <p class="foot-tag">Photos: Wikimedia Commons, public domain / CC0 / CC BY.</p>
+        </div>
+      </div>
+      <p class="foot-base">TL AgentConnect · fictional demo for the Cognizant Open Agentic Web Challenge · demo data only</p>
+    </footer>
+  </body>
+</html>

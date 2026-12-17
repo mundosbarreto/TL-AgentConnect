@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="csky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+<linearGradient id="csea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+</defs>
+<rect width="400" height="140" fill="url(#csky)"/>
+<circle cx="70" cy="46" r="24" fill="#fef9c3"/>
+<path d="M250 90 h110 v40 h-110 Z" fill="#94a3b8"/>
+<path d="M270 70 h60 v60 h-60 Z" fill="#cbd5e1"/>
+<path d="M285 45 h30 v85 h-30 Z" fill="#e2e8f0"/>
+<rect y="110" width="400" height="150" fill="url(#csea)"/>
+<path d="M0 118 Q100 106 200 116 T400 112 V130 H0 Z" fill="#5eead4" opacity=".4"/>
+<path d="M0 150 q80-12 160 0 t240 4 v-30 H0 Z" fill="#0f766e" opacity=".6"/>
+<path d="M60 210 q70-10 140 0 q70 10 200-6 v56 H0 v-44 Z" fill="#115e59"/>
+<path d="M30 130 h340" stroke="#99f6e4" stroke-width="2" opacity=".5"/>
+</svg>
